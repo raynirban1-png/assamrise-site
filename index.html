@@ -1,132 +1,488 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-language="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AssamRise — practice for Assam government examinations</title>
-<meta name="description" content="Practise real past papers for APSC, Assam TET, Assam Police and ADRE. Every answer explained. Works without internet, in Assamese or English.">
-<link rel="canonical" href="https://assamrise.com/">
-<link rel="icon" href="/icon.png" type="image/png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://assamrise.com/">
-<meta property="og:title" content="AssamRise — practice for Assam government examinations">
-<meta property="og:description" content="Real past papers for APSC, Assam TET, Assam Police and ADRE, every answer explained.">
-<style>
-  :root{
-    --canvas:#F8F6F1; --surface:#FFFFFF; --ink:#1A2027; --muted:#55606B;
-    --hairline:#E4E0D6; --edge:#7F8791;
-    --apsc:#1D5FAE; --apsc-tint:#E4EEFA;
-    --tet:#0C7468;  --tet-tint:#DCF1ED;
-    --police:#7B3FA0; --police-tint:#F1E7F8;
-    --adre:#9A5B00; --adre-tint:#FBEED6;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--canvas);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6}
-  .wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
-  header{padding:3.5rem 0 1rem;text-align:center}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:2.75rem;line-height:1.1;margin:0}
-  .band{width:160px;height:5px;margin:1rem auto 1.25rem;border-radius:3px;
-    background:linear-gradient(to right,
-      var(--apsc) 0 25%, var(--tet) 25% 50%, var(--police) 50% 75%, var(--adre) 75% 100%)}
-  .tagline{font-size:1.2rem;color:var(--muted);margin:0 auto;max-width:34rem}
-  .cover{display:block;width:100%;max-width:20rem;height:auto;margin:1.5rem auto 0}
-  h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;margin:3rem 0 1rem}
-  h3{font-size:1.05rem;margin:0 0 .25rem}
-  p{margin:0 0 1rem}
-  .exams{display:grid;gap:.75rem;margin:1.5rem 0 0}
-  @media(min-width:40rem){.exams{grid-template-columns:1fr 1fr}}
-  .exam{border-radius:12px;padding:1rem 1.25rem;border:1px solid transparent}
-  .exam p{margin:0;font-size:.95rem;color:var(--muted)}
-  .exam h3{font-size:1.1rem}
-  .e-apsc{background:var(--apsc-tint)} .e-apsc h3{color:var(--apsc)}
-  .e-tet{background:var(--tet-tint)} .e-tet h3{color:var(--tet)}
-  .e-police{background:var(--police-tint)} .e-police h3{color:var(--police)}
-  .e-adre{background:var(--adre-tint)} .e-adre h3{color:var(--adre)}
-  .feature{background:var(--surface);border:1px solid var(--hairline);
-    border-radius:12px;padding:1rem 1.25rem;margin:.75rem 0}
-  .feature p{margin:0;color:var(--muted);font-size:.97rem}
-  .status{background:var(--surface);border:1px solid var(--edge);border-radius:12px;
-    padding:1.25rem;text-align:center;margin:2.5rem 0 0}
-  .status strong{display:block;font-size:1.1rem;margin-bottom:.25rem}
-  .status p{margin:0;color:var(--muted);font-size:.95rem}
-  .note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--hairline);
-    margin-top:3rem;padding-top:1.5rem}
-  footer{padding:1.5rem 0 3.5rem;font-size:.9rem;color:var(--muted)}
-  footer a{color:var(--apsc)}
-  a{color:var(--apsc)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssamRise — practice for Assam government examinations</title>
+  <meta name="description" content="Practise real past papers for APSC, Assam TET, Assam Police and ADRE. Every answer explained. Works without internet, in Assamese or English.">
+  <meta name="theme-color" content="#eaf5fc">
+  <link rel="canonical" href="https://assamrise.com/">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="preload" href="/fonts/noto-serif-bengali-semibold.woff" as="font" type="font/woff" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://assamrise.com/">
+  <meta property="og:title" content="AssamRise — practice for Assam government examinations">
+  <meta property="og:description" content="Real past papers for APSC, Assam TET, Assam Police and ADRE, every answer explained.">
+  <meta property="og:image" content="https://assamrise.com/cover.png">
+  <meta property="og:image:width" content="945">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="AssamRise app welcome screen">
+  <style>
+    @font-face {
+      font-family: "Noto Serif Bengali";
+      src: url("/fonts/noto-serif-bengali-semibold.woff") format("woff");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("/fonts/noto-sans-bengali-regular.woff") format("woff");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #0b2b41;
+      --muted: #37576d;
+      --blue: #096698;
+      --button: #0b5276;
+      --line: #aac7d8;
+      --serif: Georgia, "Times New Roman", serif;
+      --assamese-serif: "Noto Serif Bengali", "Kohinoor Bangla", "Nirmala UI", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --assamese-sans: "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 24% 47%, #f1f8fc 0%, transparent 49%),
+        radial-gradient(ellipse at 79% 58%, #d8ebf7 0%, transparent 49%),
+        linear-gradient(160deg, #eaf5fc 0%, #e1f0f9 100%);
+      font: 1rem/1.5 var(--sans);
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    [data-language="en"] [data-copy="as"],
+    [data-language="as"] [data-copy="en"] { display: none; }
+    [data-copy="as"], .language-button[lang="as"] { font-family: var(--assamese-sans); }
+
+    .shell { position: relative; isolation: isolate; min-height: 100vh; overflow: hidden; }
+    .container { width: min(89%, 86rem); margin-inline: auto; }
+    .current {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(.55rem, 1.4vw, 1.15rem);
+      text-decoration: none;
+      font: 700 clamp(1.28rem, 3.05vw, 2.8rem)/1 var(--serif);
+    }
+    .brand img {
+      width: clamp(2.5rem, 5.25vw, 5rem);
+      height: auto;
+      border-radius: 24%;
+      box-shadow: 0 .5rem 1rem #153b501a;
+    }
+    .languages {
+      display: flex;
+      gap: .15rem;
+      flex: none;
+      padding: .23rem;
+      background: #f8fcfebd;
+      border: 1px solid #b5cfdf;
+      border-radius: 99rem;
+      box-shadow: 0 .25rem .8rem #2354780b;
+    }
+    .languages[hidden] { display: none; }
+    .language-button {
+      min-height: 2.75rem;
+      padding: .38rem clamp(.63rem, 1.35vw, 1.4rem);
+      border: 0;
+      border-radius: 99rem;
+      color: #124d70;
+      background: transparent;
+      font: 600 clamp(.83rem, 1.3vw, 1.18rem)/1.2 var(--sans);
+      cursor: pointer;
+    }
+    .language-button:hover { background: #e3eff7; }
+    .language-button[aria-pressed="true"] { color: white; background: var(--button); }
+
+    .landing {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      grid-template-rows: 1.35fr 1fr;
+      gap: clamp(1.6rem, 3.6vw, 3.4rem) clamp(2.25rem, 5vw, 5rem);
+      padding-block: clamp(1.25rem, 3vw, 3.1rem) clamp(2.5rem, 4.3vw, 4.1rem);
+    }
+    .intro { grid-area: 1 / 1; align-self: end; }
+    .intro h1 {
+      font: 600 clamp(2.85rem, 6.25vw, 6.35rem)/1.17 var(--assamese-serif);
+    }
+    .invitation {
+      display: block;
+      margin-block-start: .2rem;
+      color: var(--blue);
+      font: italic 700 clamp(2.35rem, 4.4vw, 4.3rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .invitation[data-copy="as"] {
+      font: 600 clamp(1.95rem, 3.4vw, 3.3rem)/1.2 var(--assamese-serif);
+      letter-spacing: normal;
+    }
+    .tagline {
+      max-width: 40ch;
+      margin-block-start: clamp(1.05rem, 2.25vw, 2.1rem);
+      color: var(--muted);
+      font: 400 clamp(1.05rem, 1.8vw, 1.65rem)/1.45 var(--serif);
+    }
+    .access { grid-area: 2 / 1; align-self: start; }
+    .access-link {
+      display: inline-flex;
+      min-height: 3.5rem;
+      align-items: center;
+      justify-content: center;
+      gap: .68rem;
+      width: fit-content;
+      padding: .8rem clamp(1.25rem, 2.55vw, 2.45rem);
+      border: 1px solid #1b7299;
+      border-radius: 99rem;
+      background: linear-gradient(125deg, #0b4b6b, #0d6188);
+      box-shadow: inset 0 1px #ffffff28, 0 .6rem 1.25rem #0c496329;
+      color: white;
+      font: 700 clamp(1.06rem, 1.7vw, 1.55rem)/1.25 var(--serif);
+      text-align: center;
+      text-decoration: none;
+    }
+    .access-link svg { flex: none; width: 1.3em; height: 1.3em; }
+    .access-link:hover { background: #093d59; }
+    .availability {
+      margin-block-start: .75rem;
+      color: var(--muted);
+      font: italic 400 clamp(.96rem, 1.38vw, 1.22rem)/1.4 var(--serif);
+    }
+
+    .examinations { grid-area: 1 / 2 / span 2; }
+    .examinations h2 {
+      margin: 0 0 clamp(.95rem, 1.65vw, 1.55rem) .3rem;
+      color: #355871;
+      font-size: clamp(.73rem, 1.24vw, 1.1rem);
+      font-weight: 750;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .examinations h2 [data-copy="as"] { letter-spacing: normal; }
+    .exam-list {
+      display: grid;
+      gap: clamp(.65rem, 1.17vw, 1.05rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .exam {
+      --accent-light: #246db9;
+      --accent: #154b82;
+      --exam-ink: #194777;
+      --tint: #d8eafa;
+      display: flex;
+      align-items: center;
+      gap: clamp(.75rem, 1.75vw, 1.6rem);
+      min-height: clamp(5rem, min(8.25vw, 12.5vh), 7.65rem);
+      padding: clamp(.7rem, 1.25vw, 1.18rem) clamp(.85rem, 1.85vw, 1.7rem);
+      border: 2px solid #ffffffbd;
+      border-radius: clamp(1.12rem, 2.3vw, 2.1rem);
+      background:
+        radial-gradient(ellipse at 70% -35%, #fff 0%, transparent 72%),
+        linear-gradient(105deg, var(--tint), #f8fbfeb3);
+      box-shadow: 0 .7rem 1.6rem #18476911;
+    }
+    .exam--tet {
+      --accent-light: #118b82;
+      --accent: #09564f;
+      --exam-ink: #165e58;
+      --tint: #d0eeea;
+    }
+    .exam--police {
+      --accent-light: #7949a0;
+      --accent: #502a70;
+      --exam-ink: #5f377a;
+      --tint: #e9def5;
+    }
+    .exam--adre {
+      --accent-light: #a76708;
+      --accent: #724500;
+      --exam-ink: #6d430b;
+      --tint: #f7e9cc;
+    }
+    .exam-icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: clamp(2.65rem, min(5.8vw, 8.5vh), 5.35rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--accent-light), var(--accent));
+      box-shadow: inset 0 1px #ffffff30, 0 .35rem .65rem #112c3f24;
+      color: #fff;
+    }
+    .exam-icon svg { width: 50%; height: 50%; }
+    .exam h3 {
+      font: 700 clamp(1.15rem, 2.62vw, 2.45rem)/1.12 var(--serif);
+      letter-spacing: -.022em;
+    }
+    .exam h3 [data-copy="as"] { letter-spacing: normal; }
+    .exam p {
+      margin-block-start: .18rem;
+      color: var(--exam-ink);
+      font-size: clamp(.84rem, 1.65vw, 1.38rem);
+      line-height: 1.36;
+    }
+
+    .site-footer {
+      padding-block: clamp(.85rem, 1.5vw, 1.4rem) clamp(1.3rem, 2.75vw, 2.5rem);
+      border-block-start: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .89rem;
+    }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .25rem 1.25rem;
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.95rem, 2vw, 1.8rem); }
+    .footer-nav a { display: inline-block; padding-block: .32rem; color: #154f72; }
+    .footer-nav a:hover { color: var(--ink); }
+    .disclaimer { max-width: 115ch; margin-block-start: .8rem; font-size: .76rem; line-height: 1.55; }
+
+    @media (max-width: 61.99rem) {
+      .container { width: min(calc(100% - 2rem), 38rem); }
+      .current { left: -55%; width: 235%; }
+      .landing { display: flex; flex-direction: column; gap: 1.85rem; padding-block: 2.05rem 2.7rem; }
+      .intro, .access { align-self: stretch; }
+      .intro h1 { font-size: clamp(2.6rem, 8vw, 4.25rem); }
+      .invitation { font-size: clamp(2rem, 6.6vw, 3.35rem); }
+      .invitation[data-copy="as"] { font-size: clamp(1.6rem, 5.5vw, 2.55rem); }
+      .tagline { margin-block-start: .85rem; }
+      .exam { min-height: clamp(4.2rem, 12vw, 5.5rem); }
+      .exam-icon { width: clamp(2.55rem, 8vw, 3.6rem); }
+      .exam h3 { font-size: clamp(1.15rem, 4.65vw, 1.85rem); }
+      .exam p { font-size: clamp(.83rem, 2.9vw, 1.05rem); }
+      .access-link { width: 100%; }
+      .availability { text-align: center; }
+    }
+
+    @media (max-width: 29rem) {
+      .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+    }
+
+    @media (max-width: 23rem) {
+      .site-header { gap: .4rem; }
+      .brand { gap: .32rem; font-size: 1.06rem; }
+      .brand img { width: 1.9rem; }
+      .language-button { padding-inline: .48rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
+  <div class="shell">
+    <svg class="current" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="river-line">
+          <stop stop-color="#82bfe0" stop-opacity=".62"/>
+          <stop offset=".48" stop-color="#a1cce4" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#81bee0" stop-opacity=".5"/>
+        </linearGradient>
+        <linearGradient id="river-wash" x2="0" y2="1">
+          <stop stop-color="#c8e5f6" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#def0fa" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path fill="none" stroke="url(#river-line)" stroke-width="1.6" d="M-70 312C152 158 316 226 453 272S667 301 800 248 1027 306 1190 250 1417 166 1606 241"/>
+      <path fill="none" stroke="url(#river-line)" stroke-width="1.15" opacity=".7" d="M-67 365C152 223 316 278 453 326S667 354 800 301 1027 360 1190 304 1417 224 1603 294"/>
+      <path fill="url(#river-wash)" d="M0 853C105 858 175 911 305 904S540 842 658 873 841 942 985 921 1270 851 1536 902V1024H0Z"/>
+      <path fill="none" stroke="url(#river-line)" stroke-width="1" opacity=".75" d="M-65 927C107 962 246 958 369 927S592 844 714 884 853 964 1022 944 1270 883 1600 925"/>
+    </svg>
 
-  <header>
-    <h1>AssamRise</h1>
-    <div class="band" role="presentation"></div>
-    <p class="tagline">Real past papers. Every answer explained.</p>
-    <img class="cover" src="/cover.png" width="945" height="1600" alt="AssamRise app welcome screen">
-  </header>
+    <header class="site-header container">
+      <a class="brand" href="/" lang="en">
+        <img src="/icon.png" width="512" height="512" alt="">
+        <span>AssamRise</span>
+      </a>
+      <div class="languages" role="group" aria-label="Website language" hidden>
+        <button class="language-button" type="button" lang="as" aria-pressed="false">অসমীয়া</button>
+        <button class="language-button" type="button" lang="en" aria-pressed="true">English</button>
+      </div>
+    </header>
 
-  <h2>Four examinations, one app</h2>
-  <div class="exams">
-    <div class="exam e-apsc"><h3>APSC</h3><p>Assam's civil services examination</p></div>
-    <div class="exam e-tet"><h3>Assam TET</h3><p>Teacher eligibility, Papers I and II</p></div>
-    <div class="exam e-police"><h3>Assam Police</h3><p>Constable and sub-inspector recruitment</p></div>
-    <div class="exam e-adre"><h3>ADRE</h3><p>Grade III and Grade IV state posts</p></div>
+    <main class="landing container">
+      <section class="intro" aria-labelledby="hero-title">
+        <h1 id="hero-title" lang="as">প্ৰস্তুতিৰ যাত্ৰা</h1>
+        <p class="invitation" data-copy="en" lang="en">Begin here.</p>
+        <p class="invitation" data-copy="as" lang="as">ইয়াৰ পৰাই আৰম্ভ কৰক।</p>
+        <p class="tagline">
+          <span data-copy="en" lang="en">Real past papers. Every answer explained.</span>
+          <span data-copy="as" lang="as">বিগত বছৰৰ প্ৰকৃত প্ৰশ্নকাকত। প্ৰতিটো উত্তৰৰ ব্যাখ্যা।</span>
+        </p>
+      </section>
+
+      <section class="examinations" aria-labelledby="exams-title">
+        <h2 id="exams-title">
+          <span data-copy="en" lang="en">For Assam’s examinations</span>
+          <span data-copy="as" lang="as">অসমৰ পৰীক্ষাসমূহৰ বাবে</span>
+        </h2>
+        <ul class="exam-list" role="list">
+          <li class="exam">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
+                <path d="m16 3 13 8H3l13-8ZM4 12.5h24v1.8H4zM6 16h3v9H6zm5.7 0h3v9h-3zm5.6 0h3v9h-3zm5.7 0h3v9h-3zM4 26.4h24v1.8H4zM2 29.3h28V31H2z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>APSC</h3>
+              <p>
+                <span data-copy="en" lang="en">Combined Competitive Examination</span>
+                <span data-copy="as" lang="as">সংযুক্ত প্ৰতিযোগিতামূলক পৰীক্ষা</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--tet">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
+                <path fill-rule="evenodd" d="M14 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 3v1.8h9V6h-9Zm0 4v1.8h5V10h-5Zm12.7-.4 1.1 1.1-3.5 3.4-2.2-2.1 1.1-1.1 1.1 1 2.4-2.3Z"/>
+                <circle cx="7.5" cy="15.3" r="3.4"/>
+                <path d="M2 29v-5a4.9 4.9 0 0 1 5-4.8h1.7c2.7 0 4.8 2.1 4.8 4.8v5H2Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3><span data-copy="en" lang="en">Assam TET</span><span data-copy="as" lang="as">অসম TET</span></h3>
+              <p>
+                <span data-copy="en" lang="en">Teacher Eligibility · Papers I and II</span>
+                <span data-copy="as" lang="as">শিক্ষক যোগ্যতা পৰীক্ষা · প্ৰথম আৰু দ্বিতীয় কাকত</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--police">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
+                <path fill-rule="evenodd" d="M16 5C9 5 2 8 2 11.4c0 2.6 6.2 4.5 14 4.5s14-1.9 14-4.5C30 8 23 5 16 5Zm0 2.3c1.3.8 2.6 1.2 4.1 1.4v2.1c0 2.2-1.6 4-4.1 4.8-2.5-.8-4.1-2.6-4.1-4.8V8.7c1.5-.2 2.8-.6 4.1-1.4Zm0 1.6c-.8.4-1.7.7-2.5.8v1.1c0 1.4.9 2.6 2.5 3.2 1.6-.6 2.5-1.8 2.5-3.2V9.7c-.8-.1-1.7-.4-2.5-.8Z"/>
+                <path d="M6 16.5c3 .9 6.4 1.4 10 1.4s7-.5 10-1.4l-2.4 4.6H8.4L6 16.5Zm2.4 6.2h15.2c1.7 0 2.7.6 2.7 1.4C24.6 26.1 20.8 27 16 27s-8.6-.9-10.3-2.9c0-.8 1-1.4 2.7-1.4Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3><span data-copy="en" lang="en">Assam Police</span><span data-copy="as" lang="as">অসম আৰক্ষী</span></h3>
+              <p>
+                <span data-copy="en" lang="en">Constable and Sub-Inspector</span>
+                <span data-copy="as" lang="as">কনিষ্টবল আৰু উপ-পৰিদৰ্শক</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--adre">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
+                <circle cx="7" cy="8.6" r="3"/>
+                <circle cx="25" cy="8.6" r="3"/>
+                <circle cx="16" cy="11" r="3.7"/>
+                <path d="M1.7 23.5v-5.6A4.9 4.9 0 0 1 6.6 13h.8c2 0 3.6 1.1 4.4 2.6a7.3 7.3 0 0 0-3.5 6.2v1.7H1.7Zm28.6 0h-6.6v-1.7a7.3 7.3 0 0 0-3.5-6.2 5 5 0 0 1 4.4-2.6h.8a4.9 4.9 0 0 1 4.9 4.9v5.6ZM10 28v-6a5.6 5.6 0 0 1 5.6-5.6h.8A5.6 5.6 0 0 1 22 22v6H10Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>ADRE</h3>
+              <p>
+                <span data-copy="en" lang="en">Grade III and Grade IV posts</span>
+                <span data-copy="as" lang="as">তৃতীয় আৰু চতুৰ্থ বৰ্গৰ পদ</span>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <div class="access">
+        <a class="access-link" href="mailto:contact@assamrise.com?subject=AssamRise%20closed%20testing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+            <path d="m3.5 7 8.5 6 8.5-6"/>
+          </svg>
+          <span data-copy="en" lang="en">Request testing access</span>
+          <span data-copy="as" lang="as">পৰীক্ষামূলক সংস্কৰণৰ বাবে আবেদন কৰক</span>
+        </a>
+        <p class="availability">
+          <span data-copy="en" lang="en">Coming soon to Google Play</span>
+          <span data-copy="as" lang="as">শীঘ্ৰেই Google Play-ত উপলব্ধ হ’ব</span>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer container">
+      <div class="footer-bar">
+        <p>
+          <span data-copy="en" lang="en">AssamRise is an independent study app.</span>
+          <span data-copy="as" lang="as">AssamRise এটা স্বতন্ত্ৰ অধ্যয়ন এপ।</span>
+        </p>
+        <nav class="footer-nav" aria-label="Site information">
+          <a href="/privacy"><span data-copy="en" lang="en">Privacy Policy</span><span data-copy="as" lang="as">গোপনীয়তা নীতি</span></a>
+          <a href="/terms"><span data-copy="en" lang="en">Terms of Use</span><span data-copy="as" lang="as">ব্যৱহাৰৰ চৰ্তাৱলী</span></a>
+          <a href="/delete-account"><span data-copy="en" lang="en">Delete your account</span><span data-copy="as" lang="as">আপোনাৰ একাউণ্ট মচক</span></a>
+          <a href="mailto:contact@assamrise.com"><span data-copy="en" lang="en">Contact</span><span data-copy="as" lang="as">যোগাযোগ</span></a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        <span data-copy="en" lang="en">AssamRise is not affiliated with, endorsed by or connected to APSC, SEBA, SLPRB, the Government of Assam or any other examination authority. Questions come from publicly released past papers. Explanations are prepared with the help of automated tools and reviewed before publication. Where AssamRise differs from an official answer key, the official key is correct.</span>
+        <span data-copy="as" lang="as">APSC, SEBA, SLPRB, অসম চৰকাৰ বা আন কোনো পৰীক্ষা কৰ্তৃপক্ষৰ সৈতে AssamRise-ৰ কোনো সম্পৰ্ক বা অনুমোদন নাই। প্ৰশ্নসমূহ ৰাজহুৱাভাৱে প্ৰকাশিত বিগত বছৰৰ প্ৰশ্নকাকতৰ পৰা লোৱা হৈছে। ব্যাখ্যাসমূহ স্বয়ংক্ৰিয় সঁজুলিৰ সহায়ত প্ৰস্তুত কৰি প্ৰকাশৰ আগতে পৰ্যালোচনা কৰা হয়। AssamRise আৰু চৰকাৰী উত্তৰসূচীৰ মাজত পাৰ্থক্য থাকিলে চৰকাৰী উত্তৰসূচীখনেই সঠিক।</span>
+      </p>
+    </footer>
   </div>
 
-  <h2>What it does</h2>
+  <script>
+    const languages = document.querySelector('.languages');
+    const languageButtons = languages.querySelectorAll('button');
+    const footerNavigation = document.querySelector('.footer-nav');
+    const englishTitle = document.title;
+    const languageStorageKey = 'assamrise-site-language';
 
-  <div class="feature">
-    <h3>Practise the way that suits you</h3>
-    <p>Sit a whole past paper as it was set, work through one topic at a time, answer ten mixed questions when you have a few minutes, or take a timed full mock test.</p>
-  </div>
+    function showLanguage(language) {
+      const isAssamese = language === 'as';
+      document.documentElement.lang = language;
+      document.documentElement.dataset.language = language;
+      document.title = isAssamese ? 'AssamRise — অসমৰ চৰকাৰী পৰীক্ষাৰ প্ৰস্তুতি' : englishTitle;
+      languages.setAttribute('aria-label', isAssamese ? 'ৱেবছাইটৰ ভাষা' : 'Website language');
+      footerNavigation.setAttribute('aria-label', isAssamese ? 'ৱেবছাইটৰ তথ্য' : 'Site information');
+      for (const option of languageButtons) {
+        option.setAttribute('aria-pressed', String(option.lang === language));
+      }
+    }
 
-  <div class="feature">
-    <h3>Every answer explained</h3>
-    <p>Why the right answer is right, why the other options are wrong, the rule or formula behind it, the faster way to reach it, and what to watch for next time.</p>
-  </div>
+    try {
+      if (localStorage.getItem(languageStorageKey) === 'as') showLanguage('as');
+    } catch {
+      // The switch still works when browser storage is unavailable.
+    }
 
-  <div class="feature">
-    <h3>Your mistakes come back</h3>
-    <p>Wrong answers are kept and returned to you on a schedule until you get them right twice — and the app shows you the pattern in them, not just a list.</p>
-  </div>
+    for (const button of languageButtons) {
+      button.addEventListener('click', () => {
+        showLanguage(button.lang);
+        try {
+          localStorage.setItem(languageStorageKey, button.lang);
+        } catch {
+          // Keep the current language for this visit.
+        }
+      });
+    }
 
-  <div class="feature">
-    <h3>Practice that measures itself</h3>
-    <p>Your accuracy by subject and by topic, which subjects are costing you marks, and what to practise next — worked out from your own answers.</p>
-  </div>
-
-  <div class="feature">
-    <h3>Assamese and English</h3>
-    <p>The whole app reads in either language, and you can switch at any time. Questions appear in the language they were printed in.</p>
-  </div>
-
-  <div class="feature">
-    <h3>Works without internet</h3>
-    <p>Every question, picture and explanation is already on your phone. Practise on the bus, in a village with no signal, or with data switched off — it makes no difference.</p>
-  </div>
-
-  <div class="feature">
-    <h3>Your practice stays yours</h3>
-    <p>No advertising, no tracking, no analytics. Your practice history stays on your phone and never reaches us. Sign in with Google if you like, so your plan follows you to a new phone.</p>
-  </div>
-
-  <div class="status">
-    <strong>Coming soon to Google Play</strong>
-    <p>AssamRise is in closed testing. Write to us if you would like to take part.</p>
-  </div>
-
-  <p class="note">AssamRise is an independent study app. It is not affiliated with, endorsed by or connected to APSC, SEBA, SLPRB, the Government of Assam or any other examination authority. Questions come from publicly released past papers. Explanations are prepared with the help of automated tools and reviewed before publication; where AssamRise differs from an official answer key, the official key is correct.</p>
-
-  <footer>
-    <a href="/privacy">Privacy Policy</a> ·
-    <a href="/terms">Terms of Use</a> ·
-    <a href="/delete-account">Delete your account</a> ·
-    <a href="mailto:contact@assamrise.com">contact@assamrise.com</a>
-  </footer>
-
-</div>
+    languages.hidden = false;
+  </script>
 </body>
 </html>
