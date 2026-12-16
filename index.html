@@ -145,31 +145,12 @@
       color: var(--muted);
       font: 400 clamp(1.05rem, 1.8vw, 1.65rem)/1.45 var(--serif);
     }
-    .access { grid-area: 2 / 1; align-self: start; }
-    .access-link {
-      display: inline-flex;
-      min-height: 3.5rem;
-      align-items: center;
-      justify-content: center;
-      gap: .68rem;
-      width: fit-content;
-      padding: .8rem clamp(1.25rem, 2.55vw, 2.45rem);
-      border: 1px solid #1b7299;
-      border-radius: 99rem;
-      background: linear-gradient(125deg, #0b4b6b, #0d6188);
-      box-shadow: inset 0 1px #ffffff28, 0 .6rem 1.25rem #0c496329;
-      color: white;
-      font: 700 clamp(1.06rem, 1.7vw, 1.55rem)/1.25 var(--serif);
-      text-align: center;
-      text-decoration: none;
-    }
-    .access-link svg { flex: none; width: 1.3em; height: 1.3em; }
-    .access-link:hover { background: #093d59; }
-    .availability {
-      margin-block-start: .75rem;
-      color: var(--muted);
-      font: italic 400 clamp(.96rem, 1.38vw, 1.22rem)/1.4 var(--serif);
-    }
+    .access { grid-area: 2 / 1; place-self: start; text-align: center; }
+    .access-link { display: block; width: min(15rem, 100%); margin-inline: auto; }
+    .access-link img { display: block; width: 100%; height: auto; }
+    .developer { color: var(--muted); font-size: .95rem; }
+    .developer a { color: var(--blue); font-weight: 600; }
+    .developer a:hover { color: var(--ink); }
 
     .examinations { grid-area: 1 / 2 / span 2; }
     .examinations h2 {
@@ -269,7 +250,8 @@
       .container { width: min(calc(100% - 2rem), 38rem); }
       .current { left: -55%; width: 235%; }
       .landing { display: flex; flex-direction: column; gap: 1.85rem; padding-block: 2.05rem 2.7rem; }
-      .intro, .access { align-self: stretch; }
+      .intro { align-self: stretch; }
+      .access { align-self: center; }
       .intro h1 { font-size: clamp(2.6rem, 8vw, 4.25rem); }
       .invitation { font-size: clamp(2rem, 6.6vw, 3.35rem); }
       .invitation[data-copy="as"] { font-size: clamp(1.6rem, 5.5vw, 2.55rem); }
@@ -278,8 +260,6 @@
       .exam-icon { width: clamp(2.55rem, 8vw, 3.6rem); }
       .exam h3 { font-size: clamp(1.15rem, 4.65vw, 1.85rem); }
       .exam p { font-size: clamp(.83rem, 2.9vw, 1.05rem); }
-      .access-link { width: 100%; }
-      .availability { text-align: center; }
     }
 
     @media (max-width: 29rem) {
@@ -412,16 +392,13 @@
 
       <div class="access">
         <a class="access-link" href="https://play.google.com/store/apps/details?id=com.assamrise.app">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 3v12m-5-5 5 5 5-5"/>
-            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-          </svg>
-          <span data-copy="en" lang="en">Download the app</span>
-          <span data-copy="as" lang="as">এপটো ডাউনলোড কৰক</span>
+          <img data-copy="en" lang="en" src="/google-play-badge.png" width="646" height="250" alt="Get AssamRise on Google Play">
+          <img data-copy="as" lang="as" src="/google-play-badge.png" width="646" height="250" alt="Google Play-ৰ পৰা AssamRise ডাউনলোড কৰক">
         </a>
-        <p class="availability">
-          <span data-copy="en" lang="en">Available on Google Play</span>
-          <span data-copy="as" lang="as">Google Play-ত উপলব্ধ</span>
+        <p class="developer">
+          <span data-copy="en" lang="en">Developed by</span>
+          <span data-copy="as" lang="as">এপ নিৰ্মাতা</span>
+          <a href="https://play.google.com/store/apps/dev?id=5743747103497247025" lang="en">RayCode Studio</a>
         </p>
       </div>
     </main>
