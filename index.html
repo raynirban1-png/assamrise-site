@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AssamRise — practice for Assam government examinations</title>
-  <meta name="description" content="Practise real past papers for APSC, Assam TET, Assam Police and ADRE. Every answer explained. Works without internet, in Assamese or English.">
+  <title>AssamRise — Smart Exam Practice</title>
+  <meta name="description" content="Practise real past papers for CUET PG, NET / SLET, ADRE, Assam Police, Assam TET and APSC. Every answer explained. Works without internet.">
   <meta name="theme-color" content="#eaf5fc">
   <link rel="canonical" href="https://assamrise.com/">
   <link rel="icon" href="/icon.png" type="image/png">
   <link rel="preload" href="/fonts/noto-serif-bengali-semibold.woff" as="font" type="font/woff" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://assamrise.com/">
-  <meta property="og:title" content="AssamRise — practice for Assam government examinations">
-  <meta property="og:description" content="Real past papers for APSC, Assam TET, Assam Police and ADRE, every answer explained.">
+  <meta property="og:title" content="AssamRise — Smart Exam Practice">
+  <meta property="og:description" content="Real past papers for CUET PG, NET / SLET, ADRE, Assam Police, Assam TET and APSC, every answer explained.">
   <meta property="og:image" content="https://assamrise.com/cover.png">
   <meta property="og:image:width" content="945">
   <meta property="og:image:height" content="1600">
@@ -192,6 +192,18 @@
         linear-gradient(105deg, var(--tint), #f8fbfeb3);
       box-shadow: 0 .7rem 1.6rem #18476911;
     }
+    .exam--cuet {
+      --accent-light: #a32c63;
+      --accent: #7a1f49;
+      --exam-ink: #7a1f49;
+      --tint: #f8dce8;
+    }
+    .exam--net {
+      --accent-light: #4c6a17;
+      --accent: #38500f;
+      --exam-ink: #38500f;
+      --tint: #e0ebc8;
+    }
     .exam--tet {
       --accent-light: #118b82;
       --accent: #09564f;
@@ -251,6 +263,16 @@
     .footer-nav a { display: inline-block; padding-block: .32rem; color: #154f72; }
     .footer-nav a:hover { color: var(--ink); }
     .disclaimer { max-width: 115ch; margin-block-start: .8rem; font-size: .76rem; line-height: 1.55; }
+
+    @media (min-width: 62rem) {
+      .landing { padding-block-start: 1rem; }
+      .exam-list { gap: clamp(.55rem, .75vw, .75rem); }
+      .exam {
+        min-height: clamp(4.8rem, min(7vw, 10vh), 6.25rem);
+        padding-block: clamp(.45rem, .65vw, .65rem);
+      }
+      .exam-icon { width: clamp(3rem, min(5vw, 7.5vh), 4.75rem); }
+    }
 
     @media (max-width: 61.99rem) {
       .container { width: min(calc(100% - 2rem), 38rem); }
@@ -324,21 +346,66 @@
 
       <section class="examinations" aria-labelledby="exams-title">
         <h2 id="exams-title">
-          <span data-copy="en" lang="en">For Assam’s examinations</span>
-          <span data-copy="as" lang="as">অসমৰ পৰীক্ষাসমূহৰ বাবে</span>
+          <span data-copy="en" lang="en">For these examinations</span>
+          <span data-copy="as" lang="as">এই পৰীক্ষাসমূহৰ বাবে</span>
         </h2>
         <ul class="exam-list" role="list">
-          <li class="exam">
+          <li class="exam exam--cuet">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="6 6 84 84" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M48 23 L85 39.5 L48 56 L11 39.5 Z M48 36.6 A2.9 2.9 0 1 0 48 42.4 A2.9 2.9 0 1 0 48 36.6 Z M26 50.2 L48 60 L70 50.2 V62.5 C70 68.8 59.5 73.5 48 73.5 C36.5 73.5 26 68.8 26 62.5 Z M78 46.6 L81 45.3 V61.2 A4.2 4.2 0 1 1 78 61.2 Z"/></svg>
+            </span>
+            <div>
+              <h3>CUET PG</h3>
+              <p>
+                <span data-copy="en" lang="en">Master’s entrance · Six subjects</span>
+                <span data-copy="as" lang="as">স্নাতকোত্তৰ প্ৰৱেশ পৰীক্ষা · ছয়টা বিষয়</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--net">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="6 6 84 84" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M46.5 32 C39.5 26.2 28.5 24 13 25 V68 C28.5 67 39.5 69 46.5 74 Z M20.5 34.5 C28 34.5 34 35.6 39.5 38.1 V41.4 C34 38.9 28 37.7 20.5 37.7 Z M20.5 43.5 C28 43.5 34 44.6 39.5 47.1 V50.4 C34 47.9 28 46.7 20.5 46.7 Z M20.5 52.5 C28 52.5 34 53.6 39.5 56.1 V59.4 C34 56.9 28 55.7 20.5 55.7 Z M49.5 32 C56.5 26.2 67.5 24 83 25 V68 C67.5 67 56.5 69 49.5 74 Z M57.2 47.6 L59.9 44.9 L65.2 50.2 L74.9 39.6 L77.7 42.2 L65.3 55.7 Z"/></svg>
+            </span>
+            <div>
+              <h3>NET / SLET</h3>
+              <p>
+                <span data-copy="en" lang="en">Eligibility for college teaching · Paper I</span>
+                <span data-copy="as" lang="as">মহাবিদ্যালয়ত শিক্ষকতাৰ যোগ্যতা · প্ৰথম কাকত</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--adre">
             <span class="exam-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
-                <path d="m16 3 13 8H3l13-8ZM4 12.5h24v1.8H4zM6 16h3v9H6zm5.7 0h3v9h-3zm5.6 0h3v9h-3zm5.7 0h3v9h-3zM4 26.4h24v1.8H4zM2 29.3h28V31H2z"/>
+                <circle cx="7" cy="8.6" r="3"/>
+                <circle cx="25" cy="8.6" r="3"/>
+                <circle cx="16" cy="11" r="3.7"/>
+                <path d="M1.7 23.5v-5.6A4.9 4.9 0 0 1 6.6 13h.8c2 0 3.6 1.1 4.4 2.6a7.3 7.3 0 0 0-3.5 6.2v1.7H1.7Zm28.6 0h-6.6v-1.7a7.3 7.3 0 0 0-3.5-6.2 5 5 0 0 1 4.4-2.6h.8a4.9 4.9 0 0 1 4.9 4.9v5.6ZM10 28v-6a5.6 5.6 0 0 1 5.6-5.6h.8A5.6 5.6 0 0 1 22 22v6H10Z"/>
               </svg>
             </span>
             <div>
-              <h3>APSC</h3>
+              <h3>ADRE</h3>
               <p>
-                <span data-copy="en" lang="en">Combined Competitive Examination</span>
-                <span data-copy="as" lang="as">সংযুক্ত প্ৰতিযোগিতামূলক পৰীক্ষা</span>
+                <span data-copy="en" lang="en">Grade III and Grade IV posts</span>
+                <span data-copy="as" lang="as">তৃতীয় আৰু চতুৰ্থ বৰ্গৰ পদ</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="exam exam--police">
+            <span class="exam-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
+                <path fill-rule="evenodd" d="M16 5C9 5 2 8 2 11.4c0 2.6 6.2 4.5 14 4.5s14-1.9 14-4.5C30 8 23 5 16 5Zm0 2.3c1.3.8 2.6 1.2 4.1 1.4v2.1c0 2.2-1.6 4-4.1 4.8-2.5-.8-4.1-2.6-4.1-4.8V8.7c1.5-.2 2.8-.6 4.1-1.4Zm0 1.6c-.8.4-1.7.7-2.5.8v1.1c0 1.4.9 2.6 2.5 3.2 1.6-.6 2.5-1.8 2.5-3.2V9.7c-.8-.1-1.7-.4-2.5-.8Z"/>
+                <path d="M6 16.5c3 .9 6.4 1.4 10 1.4s7-.5 10-1.4l-2.4 4.6H8.4L6 16.5Zm2.4 6.2h15.2c1.7 0 2.7.6 2.7 1.4C24.6 26.1 20.8 27 16 27s-8.6-.9-10.3-2.9c0-.8 1-1.4 2.7-1.4Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3><span data-copy="en" lang="en">Assam Police</span><span data-copy="as" lang="as">অসম আৰক্ষী</span></h3>
+              <p>
+                <span data-copy="en" lang="en">Constable and Sub-Inspector</span>
+                <span data-copy="as" lang="as">কনিষ্টবল আৰু উপ-পৰিদৰ্শক</span>
               </p>
             </div>
           </li>
@@ -360,36 +427,17 @@
             </div>
           </li>
 
-          <li class="exam exam--police">
+          <li class="exam">
             <span class="exam-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
-                <path fill-rule="evenodd" d="M16 5C9 5 2 8 2 11.4c0 2.6 6.2 4.5 14 4.5s14-1.9 14-4.5C30 8 23 5 16 5Zm0 2.3c1.3.8 2.6 1.2 4.1 1.4v2.1c0 2.2-1.6 4-4.1 4.8-2.5-.8-4.1-2.6-4.1-4.8V8.7c1.5-.2 2.8-.6 4.1-1.4Zm0 1.6c-.8.4-1.7.7-2.5.8v1.1c0 1.4.9 2.6 2.5 3.2 1.6-.6 2.5-1.8 2.5-3.2V9.7c-.8-.1-1.7-.4-2.5-.8Z"/>
-                <path d="M6 16.5c3 .9 6.4 1.4 10 1.4s7-.5 10-1.4l-2.4 4.6H8.4L6 16.5Zm2.4 6.2h15.2c1.7 0 2.7.6 2.7 1.4C24.6 26.1 20.8 27 16 27s-8.6-.9-10.3-2.9c0-.8 1-1.4 2.7-1.4Z"/>
+                <path d="m16 3 13 8H3l13-8ZM4 12.5h24v1.8H4zM6 16h3v9H6zm5.7 0h3v9h-3zm5.6 0h3v9h-3zm5.7 0h3v9h-3zM4 26.4h24v1.8H4zM2 29.3h28V31H2z"/>
               </svg>
             </span>
             <div>
-              <h3><span data-copy="en" lang="en">Assam Police</span><span data-copy="as" lang="as">অসম আৰক্ষী</span></h3>
+              <h3>APSC</h3>
               <p>
-                <span data-copy="en" lang="en">Constable and Sub-Inspector</span>
-                <span data-copy="as" lang="as">কনিষ্টবল আৰু উপ-পৰিদৰ্শক</span>
-              </p>
-            </div>
-          </li>
-
-          <li class="exam exam--adre">
-            <span class="exam-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="currentColor" focusable="false">
-                <circle cx="7" cy="8.6" r="3"/>
-                <circle cx="25" cy="8.6" r="3"/>
-                <circle cx="16" cy="11" r="3.7"/>
-                <path d="M1.7 23.5v-5.6A4.9 4.9 0 0 1 6.6 13h.8c2 0 3.6 1.1 4.4 2.6a7.3 7.3 0 0 0-3.5 6.2v1.7H1.7Zm28.6 0h-6.6v-1.7a7.3 7.3 0 0 0-3.5-6.2 5 5 0 0 1 4.4-2.6h.8a4.9 4.9 0 0 1 4.9 4.9v5.6ZM10 28v-6a5.6 5.6 0 0 1 5.6-5.6h.8A5.6 5.6 0 0 1 22 22v6H10Z"/>
-              </svg>
-            </span>
-            <div>
-              <h3>ADRE</h3>
-              <p>
-                <span data-copy="en" lang="en">Grade III and Grade IV posts</span>
-                <span data-copy="as" lang="as">তৃতীয় আৰু চতুৰ্থ বৰ্গৰ পদ</span>
+                <span data-copy="en" lang="en">Combined Competitive Examination</span>
+                <span data-copy="as" lang="as">সংযুক্ত প্ৰতিযোগিতামূলক পৰীক্ষা</span>
               </p>
             </div>
           </li>
@@ -427,8 +475,8 @@
         </nav>
       </div>
       <p class="disclaimer">
-        <span data-copy="en" lang="en">AssamRise is not affiliated with, endorsed by or connected to APSC, SEBA, SLPRB, the Government of Assam or any other examination authority. Questions come from publicly released past papers. Explanations are prepared with the help of automated tools and reviewed before publication. Where AssamRise differs from an official answer key, the official key is correct.</span>
-        <span data-copy="as" lang="as">APSC, SEBA, SLPRB, অসম চৰকাৰ বা আন কোনো পৰীক্ষা কৰ্তৃপক্ষৰ সৈতে AssamRise-ৰ কোনো সম্পৰ্ক বা অনুমোদন নাই। প্ৰশ্নসমূহ ৰাজহুৱাভাৱে প্ৰকাশিত বিগত বছৰৰ প্ৰশ্নকাকতৰ পৰা লোৱা হৈছে। ব্যাখ্যাসমূহ স্বয়ংক্ৰিয় সঁজুলিৰ সহায়ত প্ৰস্তুত কৰি প্ৰকাশৰ আগতে পৰ্যালোচনা কৰা হয়। AssamRise আৰু চৰকাৰী উত্তৰসূচীৰ মাজত পাৰ্থক্য থাকিলে চৰকাৰী উত্তৰসূচীখনেই সঠিক।</span>
+        <span data-copy="en" lang="en">AssamRise is not affiliated with, endorsed by or connected to the National Testing Agency (NTA), the University Grants Commission (UGC), the SLET Commission, APSC, SEBA, SLPRB, the Government of Assam or any other examination authority. Questions come from publicly released past papers. Explanations are prepared with the help of AI and checked before publication. Where AssamRise differs from an official answer key, the official key decides in the exam.</span>
+        <span data-copy="as" lang="as">ৰাষ্ট্ৰীয় পৰীক্ষণ সংস্থা (NTA), বিশ্ববিদ্যালয় অনুদান আয়োগ (UGC), SLET আয়োগ, APSC, SEBA, SLPRB, অসম চৰকাৰ বা আন কোনো পৰীক্ষা কৰ্তৃপক্ষৰ সৈতে AssamRise-ৰ কোনো সম্পৰ্ক বা অনুমোদন নাই। প্ৰশ্নসমূহ ৰাজহুৱাভাৱে প্ৰকাশিত বিগত বছৰৰ প্ৰশ্নকাকতৰ পৰা লোৱা হৈছে। ব্যাখ্যাসমূহ AI-ৰ সহায়ত প্ৰস্তুত কৰি প্ৰকাশৰ আগতে পৰীক্ষা কৰা হয়। AssamRise আৰু চৰকাৰী উত্তৰসূচীৰ মাজত পাৰ্থক্য থাকিলে পৰীক্ষাত চৰকাৰী উত্তৰসূচীখনেই গ্ৰহণ কৰা হয়।</span>
       </p>
     </footer>
   </div>
@@ -444,7 +492,7 @@
       const isAssamese = language === 'as';
       document.documentElement.lang = language;
       document.documentElement.dataset.language = language;
-      document.title = isAssamese ? 'AssamRise — অসমৰ চৰকাৰী পৰীক্ষাৰ প্ৰস্তুতি' : englishTitle;
+      document.title = isAssamese ? 'AssamRise — পৰীক্ষাৰ প্ৰস্তুতি' : englishTitle;
       languages.setAttribute('aria-label', isAssamese ? 'ৱেবছাইটৰ ভাষা' : 'Website language');
       footerNavigation.setAttribute('aria-label', isAssamese ? 'ৱেবছাইটৰ তথ্য' : 'Site information');
       for (const option of languageButtons) {
