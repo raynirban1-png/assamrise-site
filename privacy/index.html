@@ -28,7 +28,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="meta">AssamRise · Last updated 29 December 2026</p>
+  <p class="meta">AssamRise · Last updated 2 January 2027</p>
 
   <div class="card">
     <p><strong>Your practice stays on your phone.</strong> Every answer you give and everything the app records about your progress is kept on your phone. It is never sent to us, and we cannot see it. The app has no advertising, no analytics and no trackers.</p>
@@ -50,8 +50,13 @@
     <li>Your progress: which questions you answered, how you answered them, your subject and topic records, and the figures the app uses to suggest what to practise next.</li>
     <li>How many of the free questions you have used, whether your free mock test has been taken, and which questions you opened while subscribed.</li>
     <li>Which account this phone's practice belongs to, and the name the app greets you by.</li>
+    <li>From version 1.2.0, updated questions, explanations and pictures that the app has downloaded.</li>
   </ul>
   <p>A phone holds one learner's practice at a time. If you sign out, your practice stays on the phone, locked, until you sign in again with the same Google account.</p>
+
+  <h2>Updated questions and explanations</h2>
+  <p>From version 1.2.0, the app looks for updated questions, explanations and pictures when you are online. It downloads only papers of the exam you have chosen. The request does not contain your name, email address, account ID or anything about your practice.</p>
+  <p>The files are kept by Google (Firebase Hosting). As with every website, Google's server sees your phone's IP address and which files are asked for. Google uses the address to deliver the files and to prevent abuse, and keeps it for a few months. We do not use it to find out who you are or where you are.</p>
 
   <h2>Subscriptions and payments</h2>
   <p>Payments are made through Google Play. We never see or store your card details, UPI details, bank details or billing address.</p>
@@ -62,6 +67,7 @@
   <table>
     <tr><th>Provider</th><th>What it receives</th><th>Why</th></tr>
     <tr><td>Google (Firebase Authentication, Google Sign-In)</td><td>Name, email address, account ID, IP address and basic device information</td><td>Signing you in securely</td></tr>
+    <tr><td>Google (Firebase Hosting)</td><td>IP address and the names of the files asked for</td><td>Delivering updated questions and explanations</td></tr>
     <tr><td>RevenueCat</td><td>Account ID, purchase records and the date of any deletion request</td><td>Confirming your plan and handling purchase-record deletion</td></tr>
     <tr><td>Google Play</td><td>Your purchase, under your Google account</td><td>Taking payment</td></tr>
   </table>
@@ -69,7 +75,7 @@
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Internet</strong> — used to sign in, manage purchases and check your plan, and handle account deletion. Practice itself works offline. Every question, picture and explanation is already on your phone.</li>
+    <li><strong>Internet</strong> — used to sign in, manage purchases and check your plan, handle account deletion and, from version 1.2.0, get updated questions and explanations. Practice itself works offline. Every paper comes with the app. When you are online, the app may download a newer version of it.</li>
     <li><strong>Notifications</strong> — for one daily study reminder, once you have started practising. On Android 13 and later your phone asks you first; you can change the time or switch reminders off in Profile at any time. Reminders are created on your phone; nothing is sent to us.</li>
     <li><strong>Other background permissions</strong> — vibration (for reminders), restoring your reminders after the phone restarts, and, from Google's sign-in and Google Play billing components, network status, fingerprint and biometric (used only by Google's own sign-in screen), Google services access and Google Play billing. They show no prompt, and AssamRise uses them to collect nothing beyond what this page describes.</li>
   </ul>
